@@ -1,27 +1,92 @@
-# LogLens - find all your log problems fast
+# LogLens: count records in a CSV log file by level
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a local, command-line Python script that counts the records in a CSV log file. You can count every record or only those with a specific log level (`INFO`, `WARN`, or `ERROR`).
 
-## Requirements and things
+## What LogLens does and does not do
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+| LogLens does | LogLens does not |
+|---|---|
+| Read a CSV log file and count records by log level | Repair, rewrite, or otherwise modify your CSV file |
+| Run entirely on your own computer | Transmit, upload, or store your data anywhere else |
+| Report a count | Diagnose system failures or explain what went wrong |
 
-## Get started
+## Requirements
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+- **Python 3.10 or newer.** LogLens uses only the Python standard library, so there is nothing else to install (no `pip install` and no third-party packages).
+- **A terminal** where you can run commands.
+- **A CSV log file** in the format described in [Input format](#input-format).
 
-## Using the program
+## Quick start
 
-Run the following command after you have found the correct folder:
+1. **Get the files.** On the repository's GitHub page, select the green **Code** button, then **Download ZIP**, and extract the ZIP file. (If you already use Git, you can clone the repository instead.)
+2. **Open a terminal in the repository root**, the folder that contains `loglens.py`. See [docs/INSTALL.md](docs/INSTALL.md) for how to find it.
+3. **Run LogLens on the included sample file:**
 
-`loglens --input mylog.csv --severity error`
+   ```bash
+   python loglens.py --file data/sample_logs.csv --level ERROR
+   ```
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+   Expected output:
+
+   ```text
+   Records matching ERROR: 2
+   ```
+
+On some computers the Python command is `python3` or `py` instead of `python`. Use whichever one works on yours.
+
+## Usage
+
+Run LogLens from the repository root:
+
+```bash
+python loglens.py --file <path-to-your-csv> [--level <LEVEL>]
+```
+
+| Option | Required? | Description |
+|---|---|---|
+| `--file` | Yes | Path to the CSV log file to read. |
+| `--level` | No | Count only records with this level: `INFO`, `WARN`, or `ERROR` (uppercase). If omitted, all records are counted. |
+
+For example, to count all records in the sample file:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+To list the valid options, run:
+
+```bash
+python loglens.py --help
+```
 
 ## Input format
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+Your file must be a CSV file whose header row has these column names, spelled exactly as shown and in lowercase:
 
-## Questions
+| Column | Contents |
+|---|---|
+| `timestamp` | When the event happened |
+| `level` | The log level: `INFO`, `WARN`, or `ERROR` (uppercase) |
+| `message` | A description of the event |
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+An illustrative example (not the contents of the sample file):
+
+```csv
+timestamp,level,message
+2026-01-15 09:00:01,INFO,Service started
+2026-01-15 09:02:13,ERROR,Connection timed out
+```
+
+The included file `data/sample_logs.csv` shows the format and is safe to experiment with.
+
+## Getting help
+
+- **Installation and running problems:** see [Troubleshooting in docs/INSTALL.md](docs/INSTALL.md#troubleshooting).
+- **Bugs or questions:** open an issue in this repository. Describe what you ran, what you expected, and what happened.
+- **Privacy:** logs can contain private or sensitive information. Do not post your real log data in a public issue. Describe the problem in words and, if an example helps, include a small, sanitized sample with the sensitive details removed or replaced.
