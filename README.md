@@ -18,9 +18,8 @@ LogLens is a local, command-line Python script that counts the records in a CSV 
 
 ## Quick start
 
-1. **Get the files.** On the repository's GitHub page, select the green **Code** button, then **Download ZIP**, and extract the ZIP file. (If you already use Git, you can clone the repository instead.)
-2. **Open a terminal in the repository root**, the folder that contains `loglens.py`. See [docs/INSTALL.md](docs/INSTALL.md) for how to find it.
-3. **Run LogLens on the included sample file:**
+1. **Get the files and open a terminal in the repository root** (the folder that contains `loglens.py`). [docs/INSTALL.md](docs/INSTALL.md) walks through both steps.
+2. **Run LogLens on the included sample file:**
 
    ```bash
    python loglens.py --file data/sample_logs.csv --level ERROR
@@ -93,4 +92,4 @@ It is safe to experiment with. Two of its records have the level `ERROR`, which 
 
 - **Installation and running problems:** see [Troubleshooting in docs/INSTALL.md](docs/INSTALL.md#troubleshooting).
 - **Bugs or questions:** open an issue in this repository. Describe what you ran, what you expected, and what happened.
-- **Privacy:** logs can contain private or sensitive information. Do not post your real log data in a public issue. Describe the problem in words and, if an example helps, include a small, sanitized sample with the sensitive details removed or replaced.
+- **Privacy:** logs can contain private or sensitive information. Do not post real log data in a public issue. See [Reporting a problem](docs/INSTALL.md#reporting-a-problem) for what to include instead.
