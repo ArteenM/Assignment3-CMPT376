@@ -1,16 +1,23 @@
-# How to install LogLens and use it
+# Installing & Running Loglens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+This guide walks you through downloading LogLens, configuring python, and your first usage. For an overview of what LogLens does, see the [README](../README.md).
 
-## Things you need
+## Before you start
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+You need:
 
-## Getting the program
+- **Python 3.10 or newer.** LogLens uses only the standard library, no need to install pip.
+- **A terminal**
+- **A CSV log file** to analyze. A sample file is provided in the repository for testing the program.
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+## Check your Python version
+
+Run: 
+```bash
+python --version
+```
+
+If the command is not found, or reports a version older than 3.10, try `python3 --version` or `py --version`. Use whichever reports a version of 3.10 or newer. If none reports a version, install a version of Python from [python.org](https://www.python.org/downloads/) first.
 
 Run this command:
 
