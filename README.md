@@ -75,15 +75,19 @@ Your file must be a CSV file whose header row has these column names, spelled ex
 | `level` | The log level: `INFO`, `WARN`, or `ERROR` (uppercase) |
 | `message` | A description of the event |
 
-An illustrative example (not the contents of the sample file):
+Here is the included sample file, `data/sample_logs.csv`, which has six records:
 
 ```csv
 timestamp,level,message
-2026-01-15 09:00:01,INFO,Service started
-2026-01-15 09:02:13,ERROR,Connection timed out
+2026-01-03T09:00:00Z,INFO,Startup complete
+2026-01-03T09:05:00Z,WARN,Memory usage high
+2026-01-03T09:10:00Z,ERROR,Connection lost
+2026-01-03T09:12:00Z,INFO,Retry started
+2026-01-03T09:15:00Z,ERROR,Connection lost again
+2026-01-03T09:20:00Z,WARN,Disk capacity low
 ```
 
-The included file `data/sample_logs.csv` shows the format and is safe to experiment with.
+It is safe to experiment with. Two of its records have the level `ERROR`, which is why the quick start reports a count of 2.
 
 ## Getting help
 
