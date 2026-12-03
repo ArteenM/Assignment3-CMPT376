@@ -78,7 +78,7 @@ If your output matches these examples, LogLens is working.
 
 ### Python version command not found
 
-Try using 'python3' or 'py' instead of python. Verify the reported version is Python 3.10 or newer.
+Try using `python3` or `py` instead of python. Verify the reported version is Python 3.10 or newer.
 
 ### File not found 
 - Confirm that your terminal is in the repository root folder.
